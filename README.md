@@ -34,9 +34,9 @@ A végső megoldáshoz több iteráción keresztül jutottam el:
 
 | Lépés / Kísérlet | Megfigyelés és eredmény | Döntés |
 | :--- | :--- | :--- |
-| **1. Alapmodell (43 osztállyal)** | A dupla `simpsons_dataset` almappa miatt a modell egyetlen domináns osztályra ragadt be (`val_accuracy` ~49.2%, ~380s/epoch). | A hibás almappa kizárása → 42 valódi osztály, jelentős gyorsulás (~115s/epoch). |
+| **1. Alapmodell (43 osztállyal)** | A dupla `simpsons_dataset` almappa miatt a modell egyetlen domináns osztályra ragadt be (`val_accuracy` ~49.2%, ~380s/epoch). | A hibás almappa kizárása → 42 valódi osztály, jelentős gyorsulás. |
 | **2. 7 rejtett rétegű CNN** | A `ReduceLROnPlateau` hatására a tanulási ráta a 11. epoch után megfeleződött (`0.001` → `0.0005`), a `val_accuracy` ~86%-ra ugrott, a teszthalmazon elért **F1-score: 0.88**. | Jó alap. |
-| **3. Enyhe adatbővítés (`RandomFlip("horizontal")`)** | Csökkent a túlillesztés, a teszthalmazos súlyozott **F1-score: 0.8854**-re javult. | **Megtartva** (ez lett a végső modell!). |
+| **3. Enyhe adatbővítés (`RandomFlip("horizontal")`)** | Csökkent a túlillesztés, a teszthalmazos súlyozott **F1-score: 0.8854**-re javult. | **Megtartva** (ez lett a végső modell). |
 | **4. Finomabb LR csökkentés (`factor=0.3`, `patience=7`)** | A végső **F1-score: 0.87**-re esett vissza. | Elvetve, visszaállítva az előző beállításra (`factor=0.5`, `patience=5`). |
 | **5. Kis osztályok kiszűrése (`MIN_IMAGES = 25`)** | 4 extrém ritka osztály (3–25 kép) kizárásával **38 osztály** maradt, de a futás során az **F1-score: 0.87** lett. | Elvetve, mivel a teljes 42 osztályos, `RandomFlip`-pel kiegészített modell jobb általánosítást adott. |
 
