@@ -43,6 +43,6 @@ A végső megoldáshoz több iteráción keresztül jutottam el:
 ## 5. Kiértékelés és Konklúzió
 A végső, kiválasztott modell mind a **42 karakterosztályon** elvégzett kiértékelése a teszthalmazon:
 - **Súlyozott F1-score:** `0.8854`
-- **Vizualizációk a notebookban:** tanulási görbék (Loss és Accuracy), részletes `classification_report` (Precision, Recall, F1-score), tévesztési mátrix (`Confusion Matrix`), valamint hibásan osztályozott mintaképek bemutatása[cite: 7].
+- **Vizualizációk:** tanulási görbék (Loss és Accuracy), részletes `classification_report` (Precision, Recall, F1-score), tévesztési mátrix (`Confusion Matrix`), valamint hibásan osztályozott mintaképek bemutatása.
 
 **Következtetés:** Egy 7 valódi rejtett rétegből álló konvolúciós neurális hálóval — megfelelő adattisztítással, enyhe adatbővítéssel (`RandomFlip`), dinamikus tanulási rátával és `EarlyStopping`-gal — a nagyszámú és kiegyensúlyozatlan osztály ellenére is megbízható, **0.8854-es F1-score**-ú osztályozót sikerült betanítani. 
